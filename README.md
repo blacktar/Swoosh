@@ -1,4 +1,4 @@
-# Swöösh 0.2.6
+# Swöösh 0.2.7
 
 After each successful move, every connected screen shows the same direction indicator for 650 ms. A subsequent move replaces the indicators and restarts the timer.
 
