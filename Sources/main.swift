@@ -68,30 +68,65 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func run(_ index:Int) {
         guard recorder == nil, !running else { return }
-        guard AXIsProcessTrusted() else { showSetup(); return }
         let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier
         let screens = NSScreen.screens.map { (frame: $0.frame, visibleFrame: $0.visibleFrame) }
-        guard pid != getpid() || index == 5 else { NSSound.beep(); return }
+        guard let top = screens.first?.frame.maxY else { return }
+        let frames = screens.map { Layout.flip($0.frame, top:top) }
+        let local = NSApp.isActive || pid == getpid()
+        if index == 5 || !local {
+            guard AXIsProcessTrusted() else { showSetup(); return }
+        }
+        var own = Set<Int>()
+        if local || index == 5 {
+            let windows = index == 5 ? NSApp.windows : [NSApp.keyWindow ?? NSApp.mainWindow].compactMap { $0 }
+            for window in windows where window.isVisible && window.styleMask.contains(.titled)
+                && !window.isMiniaturized && !window.styleMask.contains(.fullScreen) && window.parent == nil {
+                let rect = Layout.flip(window.frame,top:top)
+                let src = Layout.source(rect,frames)
+                guard let dst = index >= 4 ? 0 : Layout.next(src,index,frames) else {
+                    feedback(.boundary,index,frames)
+                    return
+                }
+                guard src != dst else { continue }
+                let target = Layout.place(rect,from:Layout.flip(screens[src].visibleFrame,top:top),
+                                          to:Layout.flip(screens[dst].visibleFrame,top:top))
+                window.setFrameOrigin(Layout.flip(target,top:top).origin)
+                if Layout.source(Layout.flip(window.frame,top:top),frames) == dst { own.insert(src) }
+            }
+            if index != 5 {
+                feedback(own.isEmpty ? .failed : .moved(own),index,frames)
+                return
+            }
+        }
         running = true
-        DispatchQueue.global(qos:.userInitiated).async {
-            let sources = moveWindows(index,pid:pid,screens:screens)
+        DispatchQueue.global(qos:.userInitiated).async { [own] in
+            let result = moveWindows(index,pid:pid,screens:screens)
             DispatchQueue.main.async {
                 self.running = false
-                guard let src = sources.first else { NSSound.beep(); return }
-                let frames = screens.map { CGRect(x:$0.frame.minX,y: -$0.frame.maxY,width:$0.frame.width,height:$0.frame.height) }
-                let dst = index >= 4 ? 0 : Layout.next(src,index,frames)!
-                self.showArrow(sources,frames,dst)
+                if own.isEmpty { self.feedback(result,index,frames) }
+                else if case .moved(let external) = result { self.feedback(.moved(own.union(external)),index,frames) }
+                else { self.feedback(.moved(own),index,frames) }
             }
         }
     }
 
-    func showArrow(_ sources:Set<Int>,_ frames:[CGRect],_ dst:Int) {
+    private func feedback(_ result:MoveResult,_ index:Int,_ frames:[CGRect]) {
+        if case .boundary = result {
+            showIndicators([Layout.requestedArrow[index]],blocked:true)
+            return
+        }
+        guard case .moved(let sources) = result, let first = sources.first,
+              let dst = index >= 4 ? 0 : Layout.next(first,index,frames) else { NSSound.beep(); return }
         var directions = Set<Int>()
         for src in sources {
             let angle = atan2(frames[dst].midY-frames[src].midY,frames[dst].midX-frames[src].midX)
             directions.insert((Int((angle * 4 / .pi).rounded())+8)%8)
         }
-        let next = NSScreen.screens.map { makePanel($0.visibleFrame, directions) }
+        showIndicators(directions,blocked:false)
+    }
+
+    private func showIndicators(_ directions:Set<Int>, blocked:Bool) {
+        let next = NSScreen.screens.map { makePanel($0.visibleFrame, directions, blocked) }
         dismissal?.cancel()
         panels.forEach { $0.orderOut(nil) }
         panels = next
@@ -106,7 +141,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         DispatchQueue.main.asyncAfter(deadline:.now()+0.65, execute:hide)
     }
 
-    private func makePanel(_ r:CGRect,_ directions:Set<Int>) -> NSPanel {
+    private func makePanel(_ r:CGRect,_ directions:Set<Int>,_ blocked:Bool) -> NSPanel {
         let panel = NSPanel(contentRect:CGRect(x:r.midX-54,y:r.midY-54,width:108,height:108),styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
@@ -130,11 +165,18 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let icon = NSImageView(image:NSImage(systemSymbolName:"arrow."+name,accessibilityDescription:name)!)
             let theta = Double(d) * .pi / 4
             let radius = directions.count > 1 ? 27.0 : 0
-            icon.symbolConfiguration = .init(pointSize:radius==0 ? 38:15,weight:.semibold)
+            icon.symbolConfiguration = .init(pointSize:blocked ? 29 : (radius==0 ? 38:15),weight:.semibold)
             icon.sizeToFit()
             icon.setFrameOrigin(CGPoint(x:42+radius*cos(theta)-icon.frame.width/2,y:42-radius*sin(theta)-icon.frame.height/2))
             icon.contentTintColor = .labelColor
             arrows.addSubview(icon)
+        }
+        if blocked {
+            let slash = NSImageView(image:NSImage(systemSymbolName:"nosign",accessibilityDescription:"No display in this direction")!)
+            slash.symbolConfiguration = .init(pointSize:54,weight:.medium)
+            slash.contentTintColor = .systemRed
+            slash.frame = arrows.bounds.insetBy(dx:6,dy:6)
+            arrows.addSubview(slash)
         }
         return panel
     }

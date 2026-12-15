@@ -3,6 +3,13 @@ import Foundation
 
 // Accessibility and Quartz share a top-left origin, with positive y down.
 enum Layout {
+    // Arrow indices run clockwise in 45-degree steps from right.
+    static let requestedArrow = [4, 0, 6, 2]
+
+    static func flip(_ rect: CGRect, top: CGFloat) -> CGRect {
+        CGRect(x:rect.minX, y:top-rect.maxY, width:rect.width, height:rect.height)
+    }
+
     static func source(_ w: CGRect, _ frames: [CGRect]) -> Int {
         func score(_ r: CGRect) -> CGFloat {
             let i = r.intersection(w)

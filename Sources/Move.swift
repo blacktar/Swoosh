@@ -6,10 +6,16 @@ func readAX<T>(_ element: AXUIElement,_ key: String) -> T? {
     return value as? T
 }
 
-func moveWindows(_ action: Int, pid: pid_t?, screens: [(frame: CGRect, visibleFrame: CGRect)]) -> Set<Int> {
-    guard let main = screens.first else { return [] }
+enum MoveResult {
+    case moved(Set<Int>)
+    case boundary
+    case failed
+}
+
+func moveWindows(_ action: Int, pid: pid_t?, screens: [(frame: CGRect, visibleFrame: CGRect)]) -> MoveResult {
+    guard let main = screens.first else { return .failed }
     func flip(_ rect: CGRect) -> CGRect {
-        CGRect(x:rect.minX,y:main.frame.maxY-rect.maxY,width:rect.width,height:rect.height)
+        Layout.flip(rect,top:main.frame.maxY)
     }
     let frames = screens.map { flip($0.frame) }
     let areas = screens.map { flip($0.visibleFrame) }
@@ -33,7 +39,8 @@ func moveWindows(_ action: Int, pid: pid_t?, screens: [(frame: CGRect, visibleFr
         guard AXValueGetValue(p,.cgPoint,&point), AXValueGetValue(s,.cgSize,&size) else { continue }
         let rect = CGRect(origin:point,size:size)
         let src = Layout.source(rect,frames)
-        guard let dst = action >= 4 ? 0 : Layout.next(src,action,frames), dst != src else { continue }
+        guard let dst = action >= 4 ? 0 : Layout.next(src,action,frames) else { return .boundary }
+        guard dst != src else { continue }
         let a = areas[src], b = areas[dst]
         let maximized = abs(rect.minX-a.minX)<3 && abs(rect.minY-a.minY)<3 && abs(size.width-a.width)<3 && abs(size.height-a.height)<3
         let result = maximized ? b : Layout.place(rect,from:a,to:b)
@@ -50,5 +57,5 @@ func moveWindows(_ action: Int, pid: pid_t?, screens: [(frame: CGRect, visibleFr
         if let actual: AXValue = readAX(w,"AXPosition"), AXValueGetValue(actual,.cgPoint,&point),
            Layout.source(CGRect(origin:point,size:newSize),frames)==dst { targets.insert(src) }
     }
-    return targets
+    return targets.isEmpty ? .failed : .moved(targets)
 }
