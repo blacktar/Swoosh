@@ -1,4 +1,4 @@
-Open Swöösh from Applications to finish setup.
+Swöösh opens automatically. If it didn’t open, launch it from Applications. If you already granted Accessibility access, you can start using Swöösh now.
 
 1. Click Open Accessibility Settings and turn on Swöösh.
 2. Return to Swöösh and click Done.

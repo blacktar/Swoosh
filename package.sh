@@ -9,12 +9,14 @@ codesign --verify --strict "$stage/root/Swöösh.app"
 version=$(plutil -extract CFBundleVersion raw "$stage/root/Swöösh.app/Contents/Info.plist")
 pkgbuild --analyze --root "$stage/root" "$stage/components.plist"
 plutil -replace 0.BundleIsRelocatable -bool NO "$stage/components.plist"
-pkgbuild --root "$stage/root" --component-plist "$stage/components.plist" --identifier local.blacktar.Swoosh.pkg --version "$version" --install-location /Applications "$stage/SwooshCore.pkg"
+pkgbuild --scripts Scripts --root "$stage/root" --component-plist "$stage/components.plist" --identifier local.blacktar.Swoosh.pkg --version "$version" --install-location /Applications "$stage/SwooshCore.pkg"
 set -- --distribution Installer/Distribution.xml --resources Installer --package-path "$stage"
 if [[ -n "${INSTALLER_IDENTITY:-}" ]]; then
     set -- "$@" --sign "$INSTALLER_IDENTITY" --timestamp
 fi
 productbuild "$@" "$stage/Swoosh.pkg"
 pkgutil --expand-full "$stage/Swoosh.pkg" "$stage/check"
+cmp Scripts/postinstall "$stage/check/SwooshCore.pkg/Scripts/postinstall"
+test -x "$stage/check/SwooshCore.pkg/Scripts/postinstall"
 codesign --verify --strict "$stage/check/SwooshCore.pkg/Payload/Swöösh.app"
 cp "$stage/Swoosh.pkg" outputs/Swöösh.pkg

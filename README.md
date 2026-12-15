@@ -1,4 +1,4 @@
-# Swöösh 0.2.3
+# Swöösh 0.2.4
 
 Apple Silicon, macOS 27+. Run ./build.sh with Xcode 27 selected. To sign with your own identity, run SIGN_IDENTITY="Apple Development: Your Name (ID)" ./build.sh using your exact identity. Default signing is ad hoc. Extract outputs/Swöösh.zip into Applications and grant Accessibility in System Settings. Rebuilding with ad hoc signing may require granting access again. No notarization step is included.
 
@@ -10,7 +10,7 @@ Shortcut checks cover enabled symbolic shortcuts, selected standard combinations
 
 ## Installing Swöösh
 
-Open Swöösh.pkg, follow Installer, then open Swöösh in Applications. Choose Open Accessibility Settings and enable Swöösh. Return to the app to confirm access. Choose Later to defer setup. The four-arrow menu lets you resume setup.
+Open Swöösh.pkg and follow Installer. Swöösh opens automatically for the signed-in user. If it does not, open it from Applications. Choose Open Accessibility Settings and enable Swöösh. Return to the app to confirm access. Choose Later to defer setup. The four-arrow menu lets you resume setup.
 
 ## Building the installer
 

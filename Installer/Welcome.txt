@@ -2,4 +2,4 @@ Swöösh moves windows between displays using keyboard shortcuts.
 
 This installer adds Swöösh to Applications on Apple Silicon Macs running macOS 27 or later. If Swöösh is running, quit it from the four-arrow menu before continuing.
 
-After installation, open Swöösh and follow the steps to allow Accessibility access. Swöösh uses this permission to move windows in other apps. Your settings stay on this Mac.
+Swöösh opens automatically after installation. Follow the steps to allow Accessibility access. Swöösh uses this permission to move windows in other apps. Your settings stay on this Mac.
