@@ -12,7 +12,8 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var previous: pid_t?
     var recorder: Any?
     var hint = NSTextField(labelWithString:"")
-    var hud: NSPanel?
+    var panels = [NSPanel]()
+    var dismissal: DispatchWorkItem?
     var running = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -70,13 +71,33 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 guard let src = sources.first else { NSSound.beep(); return }
                 let frames = screens.map { CGRect(x:$0.frame.minX,y: -$0.frame.maxY,width:$0.frame.width,height:$0.frame.height) }
                 let dst = index >= 4 ? 0 : Layout.next(src,index,frames)!
-                self.showArrow(sources,frames,screens[dst].visibleFrame,dst)
+                self.showArrow(sources,frames,dst)
             }
         }
     }
 
-    func showArrow(_ sources:Set<Int>,_ frames:[CGRect],_ r:CGRect,_ dst:Int) {
-        hud?.orderOut(nil)
+    func showArrow(_ sources:Set<Int>,_ frames:[CGRect],_ dst:Int) {
+        var directions = Set<Int>()
+        for src in sources {
+            let angle = atan2(frames[dst].midY-frames[src].midY,frames[dst].midX-frames[src].midX)
+            directions.insert((Int((angle * 4 / .pi).rounded())+8)%8)
+        }
+        let next = NSScreen.screens.map { makePanel($0.visibleFrame, directions) }
+        dismissal?.cancel()
+        panels.forEach { $0.orderOut(nil) }
+        panels = next
+        panels.forEach { $0.orderFrontRegardless() }
+
+        let hide = DispatchWorkItem { [weak self] in
+            self?.panels.forEach { $0.orderOut(nil) }
+            self?.panels.removeAll()
+            self?.dismissal = nil
+        }
+        dismissal = hide
+        DispatchQueue.main.asyncAfter(deadline:.now()+0.65, execute:hide)
+    }
+
+    private func makePanel(_ r:CGRect,_ directions:Set<Int>) -> NSPanel {
         let panel = NSPanel(contentRect:CGRect(x:r.midX-54,y:r.midY-54,width:108,height:108),styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
@@ -95,11 +116,6 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let arrows = NSView(frame:glass.bounds)
         glass.contentView = arrows
         root.addSubview(glass)
-        var directions = Set<Int>()
-        for src in sources {
-            let angle = atan2(frames[dst].midY-frames[src].midY,frames[dst].midX-frames[src].midX)
-            directions.insert((Int((angle * 4 / .pi).rounded())+8)%8)
-        }
         for d in directions {
             let name = ["right","down.right","down","down.left","left","up.left","up","up.right"][d]
             let icon = NSImageView(image:NSImage(systemSymbolName:"arrow."+name,accessibilityDescription:name)!)
@@ -111,9 +127,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
             icon.contentTintColor = .labelColor
             arrows.addSubview(icon)
         }
-        hud = panel
-        panel.orderFrontRegardless()
-        DispatchQueue.main.asyncAfter(deadline:.now()+0.65) { panel.orderOut(nil); if self.hud === panel { self.hud = nil } }
+        return panel
     }
 
     func stopRecording() {
