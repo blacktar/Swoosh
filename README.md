@@ -1,4 +1,4 @@
-# Swoosh 0.2.1
+# Swoosh 0.2.2
 
 Apple Silicon, macOS 27+. Run ./build.sh with Xcode 27 selected. To sign with your own identity, run SIGN_IDENTITY="Apple Development: Your Name (ID)" ./build.sh using your exact identity. Default signing is ad hoc. Extract outputs/Swoosh.zip into Applications and grant Accessibility in System Settings. Rebuilding with ad hoc signing may require granting access again. No notarization step is included.
 

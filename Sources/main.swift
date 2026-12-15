@@ -77,7 +77,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func showArrow(_ sources:Set<Int>,_ frames:[CGRect],_ r:CGRect,_ dst:Int) {
         hud?.orderOut(nil)
-        let panel = NSPanel(contentRect:CGRect(x:r.midX-42,y:r.midY-42,width:84,height:84),styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
+        let panel = NSPanel(contentRect:CGRect(x:r.midX-54,y:r.midY-54,width:108,height:108),styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.ignoresMouseEvents = true
@@ -85,13 +85,16 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.animationBehavior = .none
         panel.level = .popUpMenu
         panel.collectionBehavior = [.canJoinAllSpaces,.fullScreenAuxiliary]
-        let view = NSVisualEffectView(frame:panel.contentView!.bounds)
-        view.material = .hudWindow
-        view.state = .active
-        view.wantsLayer = true
-        view.layer?.cornerRadius = 21
-        view.layer?.masksToBounds = true
-        panel.contentView = view
+        // Keep the window clear around the glass, including its antialiased edge.
+        panel.hasShadow = false
+        let root = NSView(frame:panel.contentView!.bounds)
+        panel.contentView = root
+        let glass = NSGlassEffectView(frame:root.bounds.insetBy(dx:12,dy:12))
+        glass.style = .regular
+        glass.cornerRadius = 21
+        let arrows = NSView(frame:glass.bounds)
+        glass.contentView = arrows
+        root.addSubview(glass)
         var directions = Set<Int>()
         for src in sources {
             let angle = atan2(frames[dst].midY-frames[src].midY,frames[dst].midX-frames[src].midX)
@@ -105,7 +108,8 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
             icon.symbolConfiguration = .init(pointSize:radius==0 ? 38:15,weight:.semibold)
             icon.sizeToFit()
             icon.setFrameOrigin(CGPoint(x:42+radius*cos(theta)-icon.frame.width/2,y:42-radius*sin(theta)-icon.frame.height/2))
-            view.addSubview(icon)
+            icon.contentTintColor = .labelColor
+            arrows.addSubview(icon)
         }
         hud = panel
         panel.orderFrontRegardless()
