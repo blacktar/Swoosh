@@ -42,7 +42,7 @@ extension Swoosh {
         }
         line(allowed ? "Swoosh is ready" : "Allow Swoosh to move windows",210,32,21)
         line(allowed ? "Accessibility access granted. Select a window in another app and use a shortcut from the Swoosh menu." : "Swoosh needs Accessibility access to find and move windows in other apps. It works entirely on this Mac.",148,55,14)
-        line(allowed ? "Use the eight-arrow icon in the menu bar to change shortcuts." : "In Privacy & Security → Accessibility, turn on Swoosh. If it’s missing, click + and select this copy of Swoosh. Return here to check access.",67,72,13)
+        line(allowed ? "Use the four-arrow icon in the menu bar to change shortcuts." : "In Privacy & Security → Accessibility, turn on Swoosh. If it’s missing, click + and select this copy of Swoosh. Return here to check access.",67,72,13)
         func button(_ title:String,_ action:Selector,_ x:Int,_ width:Int) -> NSButton {
             let b = NSButton(title:title,target:self,action:action)
             b.frame = NSRect(x:x,y:20,width:width,height:32)

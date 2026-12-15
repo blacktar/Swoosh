@@ -9,13 +9,13 @@ func chaos(_ size: CGFloat = 18) -> NSImage {
         ctx.setLineCap(.round)
         ctx.setLineJoin(.round)
         ctx.setStrokeColor(NSColor.black.cgColor)
-        for _ in 0..<8 {
+        for _ in 0..<4 {
             ctx.move(to:.zero)
             ctx.addLine(to:CGPoint(x:0,y:8))
-            ctx.move(to:CGPoint(x:-1.55,y:6.4))
+            ctx.move(to:CGPoint(x:-2.5,y:5.5))
             ctx.addLine(to:CGPoint(x:0,y:8))
-            ctx.addLine(to:CGPoint(x:1.55,y:6.4))
-            ctx.rotate(by:.pi/4)
+            ctx.addLine(to:CGPoint(x:2.5,y:5.5))
+            ctx.rotate(by:.pi/2)
         }
         ctx.strokePath()
         return true

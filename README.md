@@ -1,4 +1,4 @@
-# Swoosh 0.2
+# Swoosh 0.2.1
 
 Apple Silicon, macOS 27+. Run ./build.sh with Xcode 27 selected. To sign with your own identity, run SIGN_IDENTITY="Apple Development: Your Name (ID)" ./build.sh using your exact identity. Default signing is ad hoc. Extract outputs/Swoosh.zip into Applications and grant Accessibility in System Settings. Rebuilding with ad hoc signing may require granting access again. No notarization step is included.
 
@@ -10,7 +10,7 @@ Shortcut checks cover enabled symbolic shortcuts, selected standard combinations
 
 ## Installing Swoosh
 
-Open Swoosh.pkg, follow Installer, then open Swoosh in Applications. Choose Open Accessibility Settings and enable Swoosh. Return to the app to confirm access. Choose Later to defer setup. The eight-arrow menu lets you resume setup.
+Open Swoosh.pkg, follow Installer, then open Swoosh in Applications. Choose Open Accessibility Settings and enable Swoosh. Return to the app to confirm access. Choose Later to defer setup. The four-arrow menu lets you resume setup.
 
 ## Building the installer
 
