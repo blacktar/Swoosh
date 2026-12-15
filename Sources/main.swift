@@ -7,6 +7,8 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let item = NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
     let menu = NSMenu()
     var settings: NSWindow?
+    var setup: NSWindow?
+    var permissionLabel: NSTextField?
     var previous: pid_t?
     var recorder: Any?
     var hint = NSTextField(labelWithString:"")
@@ -26,7 +28,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         },1,&type,nil,nil)
         for i in names.indices { _ = keys.set(i,keys.values[i]) }
         refresh()
-        if !AXIsProcessTrusted() { openSettings() }
+        if !AXIsProcessTrusted() { showSetup() }
     }
 
     func refresh() {
@@ -43,6 +45,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
             add(names[i]+suffix,#selector(selected(_:))).tag = i
         }
         menu.addItem(.separator())
+        if !AXIsProcessTrusted() { _ = add("Set Up Accessibility…",#selector(showSetup)) }
         _ = add("Settings…",#selector(openSettings),",")
         _ = add("Quit Swoosh",#selector(quit),"q")
     }
@@ -55,7 +58,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func run(_ index:Int) {
         guard recorder == nil, !running else { return }
-        guard AXIsProcessTrusted() else { openSettings(); return }
+        guard AXIsProcessTrusted() else { showSetup(); return }
         let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier
         let screens = NSScreen.screens.map { (frame: $0.frame, visibleFrame: $0.visibleFrame) }
         guard pid != getpid() || index == 5 else { NSSound.beep(); return }
@@ -154,7 +157,9 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         put(login,24,66,220)
         put(NSButton(title:"Accessibility Settings…",target:self,action:#selector(access)),230,66,226)
-        put(NSTextField(labelWithString:AXIsProcessTrusted() ? "Accessibility access granted" : "Allow Swoosh in Accessibility to move windows."),24,24,435)
+        let status = NSTextField(labelWithString:permissionText)
+        permissionLabel = status
+        put(status,24,24,435)
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
         refresh()

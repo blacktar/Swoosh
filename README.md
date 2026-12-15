@@ -1,4 +1,4 @@
-# Swoosh 0.1
+# Swoosh 0.2
 
 Apple Silicon, macOS 27+. Run ./build.sh with Xcode 27 selected. To sign with your own identity, run SIGN_IDENTITY="Apple Development: Your Name (ID)" ./build.sh using your exact identity. Default signing is ad hoc. Extract outputs/Swoosh.zip into Applications and grant Accessibility in System Settings. Rebuilding with ad hoc signing may require granting access again. No notarization step is included.
 
@@ -7,3 +7,11 @@ Option Command plus arrows moves the focused window. Return with those modifiers
 Test on your displays with two normal Finder windows. Focus one via the Dock, move it across each boundary, check the arrow and type to verify focus. Check that the other stays put until you use Bring All. Repeat with negative display origins, different scale factors and an edge without a neighbor. A beep indicates no verified move. Full-screen, minimized and hidden windows are excluded from bulk moves. Apps can constrain resizing or refuse Accessibility operations. Only displays still reported by macOS can participate.
 
 Shortcut checks cover enabled symbolic shortcuts, selected standard combinations, registration failures and a best-effort scan of the previously active app's accessible menus during recording. Defaults do not scan apps. Conflicts may change as apps or settings change. Use Activity Monitor to measure CPU and memory with Settings closed.
+
+## Installing Swoosh
+
+Open Swoosh.pkg, follow Installer, then open Swoosh in Applications. Choose Open Accessibility Settings and enable Swoosh. Return to the app to confirm access. Choose Later to defer setup. The eight-arrow menu lets you resume setup.
+
+## Building the installer
+
+Run ./build.sh followed by ./package.sh. The latter repackages the verified ZIP and checks the app signature inside the expanded package. For distribution, set SIGN_IDENTITY to your Developer ID Application identity for the build and INSTALLER_IDENTITY to your Developer ID Installer identity for packaging. Notarize and staple the resulting package before distribution. The default local test package is unsigned.
