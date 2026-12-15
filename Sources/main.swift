@@ -56,7 +56,13 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func selected(_ sender:NSMenuItem) { run(sender.tag) }
     @objc func about() {
         NSApp.activate()
-        NSApp.orderFrontStandardAboutPanel(options:[.applicationIcon:chaos(80)])
+        let style = NSMutableParagraphStyle()
+        style.alignment = .center
+        let credits = NSMutableAttributedString(string:"GNU GPL v3 only", attributes:[.paragraphStyle:style])
+        if let file = Bundle.main.url(forResource:"LICENSE", withExtension:"txt") {
+            credits.addAttribute(.link, value:file, range:NSRange(location:0,length:credits.length))
+        }
+        NSApp.orderFrontStandardAboutPanel(options:[.applicationIcon:chaos(80), .credits:credits])
     }
     @objc func quit() { NSApp.terminate(nil) }
 

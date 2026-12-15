@@ -1,4 +1,4 @@
-# Swöösh 0.2.7
+# Swöösh 0.2.8
 
 After each successful move, every connected screen shows the same direction indicator for 650 ms. A subsequent move replaces the indicators and restarts the timer.
 
@@ -17,3 +17,9 @@ Open Swöösh.pkg and follow Installer. Swöösh opens automatically for the sig
 ## Building the installer
 
 Run ./build.sh followed by ./package.sh. The latter repackages the verified ZIP and checks the app signature inside the expanded package. For distribution, set SIGN_IDENTITY to your Developer ID Application identity for the build and INSTALLER_IDENTITY to your Developer ID Installer identity for packaging. Notarize and staple the resulting package before distribution. The default local test package is unsigned.
+
+## License
+
+Copyright © 2026 Vidar "blacktar" Andersen.
+
+Swöösh is free software. You may redistribute and modify it under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only). It comes without warranty.

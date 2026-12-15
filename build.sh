@@ -9,6 +9,7 @@ work/test
 swiftc -module-cache-path work/cache Sources/Icon.swift Tools/main.swift -o work/icon
 work/icon
 cp Info.plist "$app/Contents/"
+cp LICENSE "$app/Contents/Resources/LICENSE.txt"
 swiftc -module-cache-path work/cache -O -target arm64-apple-macosx27.0 Sources/*.swift -o "$app/Contents/MacOS/Swoosh"
 stage=$(mktemp -d)
 ditto --noextattr --norsrc "$app" "$stage/Swöösh.app"
