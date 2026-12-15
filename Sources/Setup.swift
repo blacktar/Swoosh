@@ -25,6 +25,38 @@ extension Swoosh {
         setup?.makeKeyAndOrderFront(nil)
     }
 
+    // Installer can take focus again when it advances to its conclusion.
+    // Keep Setup above it only while Installer or Swöösh is in front.
+    func presentAboveInstaller() {
+        guard let window = setup else { return }
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector:#selector(frontAppChanged(_:)),
+            name:NSWorkspace.didActivateApplicationNotification, object:nil)
+        NotificationCenter.default.addObserver(self, selector:#selector(setupClosing(_:)),
+            name:NSWindow.willCloseNotification, object:window)
+        window.level = .floating
+        window.orderFrontRegardless()
+    }
+
+    @objc private func frontAppChanged(_ note: Notification) {
+        guard let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+              app.processIdentifier != getpid() else { return }
+        if app.bundleIdentifier == "com.apple.installer" {
+            setup?.orderFrontRegardless()
+        } else {
+            endInstallerPresentation()
+        }
+    }
+
+    @objc private func setupClosing(_ note: Notification) { endInstallerPresentation() }
+
+    @objc func endInstallerPresentation() {
+        guard let window = setup, window.level == .floating else { return }
+        window.level = .normal
+        NSWorkspace.shared.notificationCenter.removeObserver(self,
+            name:NSWorkspace.didActivateApplicationNotification, object:nil)
+        NotificationCenter.default.removeObserver(self, name:NSWindow.willCloseNotification, object:window)
+    }
+
     @objc func renderSetup() {
         guard let window = setup else { return }
         let allowed = AXIsProcessTrusted()

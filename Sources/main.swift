@@ -29,7 +29,10 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         },1,&type,nil,nil)
         for i in names.indices { _ = keys.set(i,keys.values[i]) }
         refresh()
-        if !AXIsProcessTrusted() { showSetup() }
+        if !AXIsProcessTrusted() {
+            showSetup()
+            if CommandLine.arguments.contains("--from-installer") { presentAboveInstaller() }
+        }
     }
 
     func refresh() {
@@ -183,6 +186,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         refresh()
     }
     @objc func access() {
+        endInstallerPresentation()
         _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt":true] as CFDictionary)
         NSWorkspace.shared.open(URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
     }
