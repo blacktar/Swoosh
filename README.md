@@ -1,6 +1,6 @@
-# Swoosh 0.2.2
+# Swöösh 0.2.3
 
-Apple Silicon, macOS 27+. Run ./build.sh with Xcode 27 selected. To sign with your own identity, run SIGN_IDENTITY="Apple Development: Your Name (ID)" ./build.sh using your exact identity. Default signing is ad hoc. Extract outputs/Swoosh.zip into Applications and grant Accessibility in System Settings. Rebuilding with ad hoc signing may require granting access again. No notarization step is included.
+Apple Silicon, macOS 27+. Run ./build.sh with Xcode 27 selected. To sign with your own identity, run SIGN_IDENTITY="Apple Development: Your Name (ID)" ./build.sh using your exact identity. Default signing is ad hoc. Extract outputs/Swöösh.zip into Applications and grant Accessibility in System Settings. Rebuilding with ad hoc signing may require granting access again. No notarization step is included.
 
 Option Command plus arrows moves the focused window. Return with those modifiers sends it to the main display. Add Shift to bring all eligible windows there. The first screen in macOS screen order is the display with the primary menu bar. Settings uses UserDefaults. Login registration is optional.
 
@@ -8,9 +8,9 @@ Test on your displays with two normal Finder windows. Focus one via the Dock, mo
 
 Shortcut checks cover enabled symbolic shortcuts, selected standard combinations, registration failures and a best-effort scan of the previously active app's accessible menus during recording. Defaults do not scan apps. Conflicts may change as apps or settings change. Use Activity Monitor to measure CPU and memory with Settings closed.
 
-## Installing Swoosh
+## Installing Swöösh
 
-Open Swoosh.pkg, follow Installer, then open Swoosh in Applications. Choose Open Accessibility Settings and enable Swoosh. Return to the app to confirm access. Choose Later to defer setup. The four-arrow menu lets you resume setup.
+Open Swöösh.pkg, follow Installer, then open Swöösh in Applications. Choose Open Accessibility Settings and enable Swöösh. Return to the app to confirm access. Choose Later to defer setup. The four-arrow menu lets you resume setup.
 
 ## Building the installer
 

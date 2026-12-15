@@ -17,7 +17,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         item.button?.image = chaos()
-        item.button?.toolTip = "Swoosh"
+        item.button?.toolTip = "Swöösh"
         item.menu = menu
         var type = EventTypeSpec(eventClass:OSType(kEventClassKeyboard),eventKind:UInt32(kEventHotKeyPressed))
         InstallEventHandler(GetApplicationEventTarget(), { _,event,_ in
@@ -38,7 +38,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
             row.target = self
             return row
         }
-        _ = add("About Swoosh",#selector(about))
+        _ = add("About Swöösh",#selector(about))
         menu.addItem(.separator())
         for i in names.indices {
             let suffix = keys.refs[i] == nil ? "" : "     "+label(keys.values[i])
@@ -47,7 +47,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(.separator())
         if !AXIsProcessTrusted() { _ = add("Set Up Accessibility…",#selector(showSetup)) }
         _ = add("Settings…",#selector(openSettings),",")
-        _ = add("Quit Swoosh",#selector(quit),"q")
+        _ = add("Quit Swöösh",#selector(quit),"q")
     }
     @objc func selected(_ sender:NSMenuItem) { run(sender.tag) }
     @objc func about() {
@@ -127,7 +127,7 @@ final class Swoosh: NSObject, NSApplicationDelegate, NSWindowDelegate {
         stopRecording()
         if let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier, pid != getpid() { previous = pid }
         let window = settings ?? NSWindow(contentRect:NSRect(x:0,y:0,width:480,height:430),styleMask:[.titled,.closable],backing:.buffered,defer:false)
-        window.title = "Swoosh Settings"
+        window.title = "Swöösh Settings"
         window.isReleasedWhenClosed = false
         window.delegate = self
         if settings == nil { window.center() }

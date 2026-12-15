@@ -1,5 +1,5 @@
-Swoosh moves windows between displays using keyboard shortcuts.
+Swöösh moves windows between displays using keyboard shortcuts.
 
-This installer adds Swoosh to Applications on Apple Silicon Macs running macOS 27 or later. If Swoosh is running, quit it from the four-arrow menu before continuing.
+This installer adds Swöösh to Applications on Apple Silicon Macs running macOS 27 or later. If Swöösh is running, quit it from the four-arrow menu before continuing.
 
-After installation, open Swoosh and follow the steps to allow Accessibility access. Swoosh uses this permission to move windows in other apps. Your settings stay on this Mac.
+After installation, open Swöösh and follow the steps to allow Accessibility access. Swöösh uses this permission to move windows in other apps. Your settings stay on this Mac.

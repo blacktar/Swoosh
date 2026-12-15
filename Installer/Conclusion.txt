@@ -1,7 +1,7 @@
-Open Swoosh from Applications to finish setup.
+Open Swöösh from Applications to finish setup.
 
-1. Click Open Accessibility Settings and turn on Swoosh.
-2. Return to Swoosh and click Done.
+1. Click Open Accessibility Settings and turn on Swöösh.
+2. Return to Swöösh and click Done.
 3. Select a window and press Option–Command and an arrow key to move it to a nearby display.
 
-Look for the four arrows in your menu bar. Choose Settings to change shortcuts or launch at login. Swoosh has no Dock icon.
+Look for the four arrows in your menu bar. Choose Settings to change shortcuts or launch at login. Swöösh has no Dock icon.

@@ -2,7 +2,7 @@ import AppKit
 
 extension Swoosh {
     var permissionText: String {
-        AXIsProcessTrusted() ? "Accessibility access granted" : "Allow Swoosh in Accessibility to move windows."
+        AXIsProcessTrusted() ? "Accessibility access granted" : "Allow Swöösh in Accessibility to move windows."
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -15,7 +15,7 @@ extension Swoosh {
         if setup == nil {
             let window = NSWindow(contentRect:NSRect(x:0,y:0,width:480,height:326),
                                   styleMask:[.titled,.closable],backing:.buffered,defer:false)
-            window.title = "Set Up Swoosh"
+            window.title = "Set Up Swöösh"
             window.isReleasedWhenClosed = false
             window.center()
             setup = window
@@ -40,9 +40,9 @@ extension Swoosh {
             label.frame = NSRect(x:24,y:y,width:432,height:height)
             view.addSubview(label)
         }
-        line(allowed ? "Swoosh is ready" : "Allow Swoosh to move windows",210,32,21)
-        line(allowed ? "Accessibility access granted. Select a window in another app and use a shortcut from the Swoosh menu." : "Swoosh needs Accessibility access to find and move windows in other apps. It works entirely on this Mac.",148,55,14)
-        line(allowed ? "Use the four-arrow icon in the menu bar to change shortcuts." : "In Privacy & Security → Accessibility, turn on Swoosh. If it’s missing, click + and select this copy of Swoosh. Return here to check access.",67,72,13)
+        line(allowed ? "Swöösh is ready" : "Allow Swöösh to move windows",210,32,21)
+        line(allowed ? "Accessibility access granted. Select a window in another app and use a shortcut from the Swöösh menu." : "Swöösh needs Accessibility access to find and move windows in other apps. It works entirely on this Mac.",148,55,14)
+        line(allowed ? "Use the four-arrow icon in the menu bar to change shortcuts." : "In Privacy & Security → Accessibility, turn on Swöösh. If it’s missing, click + and select this copy of Swöösh. Return here to check access.",67,72,13)
         func button(_ title:String,_ action:Selector,_ x:Int,_ width:Int) -> NSButton {
             let b = NSButton(title:title,target:self,action:action)
             b.frame = NSRect(x:x,y:20,width:width,height:32)
@@ -64,7 +64,7 @@ extension Swoosh {
         if !AXIsProcessTrusted() {
             let alert = NSAlert()
             alert.messageText = "Access is still off"
-            alert.informativeText = "Make sure the switch is on for this copy of Swoosh. If macOS asks you to quit and reopen Swoosh, follow that prompt."
+            alert.informativeText = "Make sure the switch is on for this copy of Swöösh. If macOS asks you to quit and reopen Swöösh, follow that prompt."
             if let setup { alert.beginSheetModal(for:setup) }
         }
     }

@@ -4,9 +4,9 @@ cd "$(dirname "$0")"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/root"
-ditto -xk outputs/Swoosh.zip "$stage/root"
-codesign --verify --strict "$stage/root/Swoosh.app"
-version=$(plutil -extract CFBundleVersion raw "$stage/root/Swoosh.app/Contents/Info.plist")
+ditto -xk outputs/Swöösh.zip "$stage/root"
+codesign --verify --strict "$stage/root/Swöösh.app"
+version=$(plutil -extract CFBundleVersion raw "$stage/root/Swöösh.app/Contents/Info.plist")
 pkgbuild --analyze --root "$stage/root" "$stage/components.plist"
 plutil -replace 0.BundleIsRelocatable -bool NO "$stage/components.plist"
 pkgbuild --root "$stage/root" --component-plist "$stage/components.plist" --identifier local.blacktar.Swoosh.pkg --version "$version" --install-location /Applications "$stage/SwooshCore.pkg"
@@ -16,5 +16,5 @@ if [[ -n "${INSTALLER_IDENTITY:-}" ]]; then
 fi
 productbuild "$@" "$stage/Swoosh.pkg"
 pkgutil --expand-full "$stage/Swoosh.pkg" "$stage/check"
-codesign --verify --strict "$stage/check/SwooshCore.pkg/Payload/Swoosh.app"
-cp "$stage/Swoosh.pkg" outputs/Swoosh.pkg
+codesign --verify --strict "$stage/check/SwooshCore.pkg/Payload/Swöösh.app"
+cp "$stage/Swoosh.pkg" outputs/Swöösh.pkg
