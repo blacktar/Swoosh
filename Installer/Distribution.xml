@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
 <title>Swöösh</title>
+<background file="Swöösh.png" alignment="bottomleft" scaling="none"/>
+<background-darkAqua file="Swöösh.png" alignment="bottomleft" scaling="none"/>
 <welcome file="Welcome.txt"/>
 <conclusion file="Conclusion.txt"/>
 <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
