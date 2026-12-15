@@ -1,0 +1,9 @@
+# Swoosh 0.1
+
+Apple Silicon, macOS 27+. Run ./build.sh with Xcode 27 selected. To sign with your own identity, run SIGN_IDENTITY="Apple Development: Your Name (ID)" ./build.sh using your exact identity. Default signing is ad hoc. Extract outputs/Swoosh.zip into Applications and grant Accessibility in System Settings. Rebuilding with ad hoc signing may require granting access again. No notarization step is included.
+
+Option Command plus arrows moves the focused window. Return with those modifiers sends it to the main display. Add Shift to bring all eligible windows there. The first screen in macOS screen order is the display with the primary menu bar. Settings uses UserDefaults. Login registration is optional.
+
+Test on your displays with two normal Finder windows. Focus one via the Dock, move it across each boundary, check the arrow and type to verify focus. Check that the other stays put until you use Bring All. Repeat with negative display origins, different scale factors and an edge without a neighbor. A beep indicates no verified move. Full-screen, minimized and hidden windows are excluded from bulk moves. Apps can constrain resizing or refuse Accessibility operations. Only displays still reported by macOS can participate.
+
+Shortcut checks cover enabled symbolic shortcuts, selected standard combinations, registration failures and a best-effort scan of the previously active app's accessible menus during recording. Defaults do not scan apps. Conflicts may change as apps or settings change. Use Activity Monitor to measure CPU and memory with Settings closed.
