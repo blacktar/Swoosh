@@ -5,7 +5,7 @@
   "date": "2026-12-16",
   "revision": 5,
   "base": "0.1.7",
-  "status": "pending",
+  "status": "verified",
   "url": "https://vidarandersen.com/dmz/swoosh/",
   "files": {
     "coast.svg": "ab0f72ce000bdfc685847f254cd36e4ea37d31653dba90c62fcde00d876c099f",
@@ -20,5 +20,14 @@
   ],
   "remove": [],
   "archive": "Swoosh-web-2026-12-16-r05-diff-0.1.7-to-0.1.8.zip",
-  "sha256": "d51cc27de99782df860aa913a0206963b34d44600894d518a9b12998571ccc8c"
+  "sha256": "d51cc27de99782df860aa913a0206963b34d44600894d518a9b12998571ccc8c",
+  "verified_at": "2026-12-16T09:38:52+00:00",
+  "server_modes": "unverified",
+  "public_readability": "All six assets returned HTTP 200",
+  "served_html_sha256": "56c3a56f99c196c22f5271c7d7d65857627cf832894a4f584fc6ed68eb10fbf9",
+  "html_transform": "Host appends _trfq setup and wsimg.com tccl.min.js. Rest matches ZIP.",
+  "release": "v0.2.10",
+  "installer_sha256": "9b4e508c73b74d26548f5c2ef994e788cfbffc76a41d63544e8bbc96c596f7cb",
+  "integrations": "Both loaders and four privacy and terms links HTTP 200. Click handler tested with a simulated DOM. GA4 reporting unverified.",
+  "demo": "Downloaded demo logic passed simulated DOM checks"
 }
