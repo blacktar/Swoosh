@@ -4,7 +4,7 @@
   "date": "2026-12-16",
   "revision": 3,
   "base": null,
-  "status": "pending",
+  "status": "verified",
   "url": "https://vidarandersen.com/dmz/swoosh/",
   "files": {
     "coast.svg": "ab0f72ce000bdfc685847f254cd36e4ea37d31653dba90c62fcde00d876c099f",
@@ -24,5 +24,13 @@
   ],
   "remove": [],
   "archive": "Swoosh-web-2026-12-16-r03-full-0.1.6.zip",
-  "sha256": "bde1232c554a4960d01c45596a276d1b5bf6cc35146ad003a51517d3cba30b94"
+  "sha256": "bde1232c554a4960d01c45596a276d1b5bf6cc35146ad003a51517d3cba30b94",
+  "verified_at": "2026-12-16T09:06:54+00:00",
+  "server_modes": "unverified",
+  "public_readability": "HTTP 200 for all six assets",
+  "served_html_sha256": "68d47cd739baef179a1a615d000094240839a3031f217174c44989d0a251b72d",
+  "html_transform": "Host appends _trfq setup and wsimg.com tccl.min.js. Source matches after excluding that addition.",
+  "installer_sha256": "9b4e508c73b74d26548f5c2ef994e788cfbffc76a41d63544e8bbc96c596f7cb",
+  "release": "v0.2.10",
+  "demo": "Downloaded JS tested in a simulated DOM for grid movement, blocked edges and switching back."
 }
