@@ -7,6 +7,8 @@ version=sys.argv[1]
 assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version)
 base=json.loads((state/'live.json').read_text()) if (state/'live.json').exists() else {}
 data={f.name:f.read_bytes() for f in sorted((root/'docs').iterdir()) if f.is_file() and not f.name.startswith('.')}
+installer=re.search(r'href="\./(Swoosh-[0-9.]+\.pkg)"',data['index.html'].decode()).group(1)
+data[installer]=(root/'outputs'/installer).read_bytes()
 sha=lambda b:hashlib.sha256(b).hexdigest()
 files={k:sha(v) for k,v in data.items()}
 changed=[k for k in files if base.get('files',{}).get(k)!=files[k]]
