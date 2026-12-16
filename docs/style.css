@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f5;color:#19191c;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header,footer,.details,.setup{width:min(90%,1020px);margin:auto}
+header,footer,nav,.brand,.controls,.download{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:24px 0}
+a{color:inherit;text-underline-offset:4px}
+nav,.brand{gap:26px;font-size:15px;font-weight:550}
+nav a,.brand,.download{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{font-size:23px;letter-spacing:-1px;gap:7px}
+main{text-align:center}
+h1{font-size:clamp(34px,6.3vw,80px);letter-spacing:-.065em;line-height:1.02;margin:clamp(30px,5vh,70px) auto 22px}
+em{font-style:normal;color:#5744dc}
+p{color:#515159}
+.intro{max-width:min(91%,560px);margin:0 auto 25px;font-size:clamp(17px,2vw,20px);line-height:1.45;text-wrap:balance}
+.download{display:inline-flex;gap:9px;background:#1a1920;color:white;font-size:17px;font-weight:600;padding:14px 25px;border-radius:30px}
+.download:hover,button:hover{background:#5744dc;color:white}
+.meta{margin:12px auto 0;font-size:13px}
+.demo{width:min(94%,940px);margin:42px auto 66px;container-type:inline-size}
+.desk{position:relative;display:flex;justify-content:space-between;padding-bottom:5.7cqw}
+.mac{width:48.6%;aspect-ratio:1.68;background:#17171b;border-radius:1.65cqw;padding:.85cqw;position:relative;box-shadow:inset 0 0 0 .19cqw #52525a,0 1.5cqw 2.8cqw -1.6cqw #23233870}
+.mac:before,.mac:after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:100%;width:8cqw;height:5cqw;background:linear-gradient(#777,#cccdd0 75%,#a7a7a9)}
+.mac:after{top:calc(100% + 4.8cqw);width:15cqw;height:.8cqw;border-radius:50% 50% .3cqw .3cqw;box-shadow:0 .4cqw 1cqw #2223}
+.wall{height:100%;border-radius:.9cqw;background:url(coast.svg) center/cover;display:grid;place-items:center;overflow:hidden}
+.mac:nth-child(2) .wall{background-image:url(dusk.svg)}
+.window{position:absolute;top:6cqw;left:8.8%;width:31%;height:17cqw;background:#fffffff5;border-radius:1.15cqw;box-shadow:0 1.3cqw 3cqw #13122f47;overflow:hidden;color:#383846;transition:transform .47s cubic-bezier(.22,.82,.22,1)}
+.east .window{transform:translateX(51.4cqw)}
+.bar{background:#f3f2f6;border-bottom:1px solid #0001;line-height:4cqw;font-size:1.52cqw;font-weight:600}
+.bar span{position:absolute;left:1.4cqw;top:1.45cqw;width:1.05cqw;height:1.05cqw;border-radius:50%;background:#ff6058;box-shadow:1.6cqw 0 #ffbc39,3.2cqw 0 #28c841}
+.files{display:flex;justify-content:space-evenly;margin-top:3cqw}
+b{font-size:1.22cqw;font-weight:500}
+b:before{content:"";display:block;width:6.3cqw;height:4.9cqw;margin-bottom:.6cqw;border-radius:.45cqw;background:linear-gradient(#319ad9 16%,#abe3ff 18%,#62c4ff 30%,#36a2ed);clip-path:polygon(0 0,40% 0,52% 14%,100% 14%,100% 100%,0 100%)}
+i{visibility:hidden;position:relative;z-index:2;display:grid;place-items:center;color:#15151b;font:600 4.5cqw/1 Arial;width:8cqw;height:8cqw;border-radius:2cqw;background:#ffffffa8;backdrop-filter:blur(12px);box-shadow:0 .5cqw 2cqw #0002,inset 0 0 0 1px #fff8}
+.show i{visibility:visible}
+.blocked i:after{position:absolute;content:"";width:6cqw;height:6cqw;border:.4cqw solid #da2936;border-radius:50%;background:linear-gradient(45deg,transparent 47%,#da2936 47% 53%,transparent 53%)}
+.controls{justify-content:center;gap:16px;margin-top:27px;font-size:14px;color:#494951}
+button{color:#222;background:white;border:1px solid #d6d5dc;border-radius:12px;box-shadow:0 3px #dedde2;font-size:24px;width:50px;height:44px;cursor:pointer}
+button:active{transform:translateY(2px)}
+.details,.setup,footer{border-top:1px solid #dcdce1;text-align:left}
+.details,.setup{padding:44px 0}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10%}
+h2{font-size:30px;margin:0;letter-spacing:-.045em}
+dl{display:grid;grid-template-columns:auto auto;gap:12px}
+dd{margin:0;text-align:right;font-weight:600}
+.setup p{max-width:730px}
+footer{font-size:14px;color:#515159}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+@media(max-width:680px){.details{display:block}.details div+div{margin-top:32px}nav{gap:13px;font-size:14px}.brand{font-size:20px}header{padding:15px 0}.meta,footer{font-size:12px}.demo{margin:32px auto 42px}.details,.setup{padding:28px 0}dl{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.window{transition:none}}

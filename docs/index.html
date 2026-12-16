@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swöösh · Move windows between Mac displays</title>
+<meta name="description" content="Move the active Mac window to the next display with a keyboard shortcut. Free, open source and offline.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<header><a class="brand" href="./"><img src="icon.png" alt="" width="42" height="42">Swöösh</a><nav><a href="#keys">Shortcuts</a><a href="https://github.com/blacktar/Swoosh">GitHub ↗</a></nav></header>
+<main>
+<h1>Move windows between<br>displays <em>in a keystroke.</em></h1>
+<p class="intro">Swöösh lives in your Mac’s menu bar. Press Option + Command and an arrow key to send the active window to the next display.</p>
+<a class="download" href="https://github.com/blacktar/Swoosh/releases/download/v0.2.9/Swoosh-0.2.9.pkg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Mac</a>
+<p class="meta">Apple silicon · macOS 27+ · <a href="https://github.com/blacktar/Swoosh/releases/tag/v0.2.9">Unsigned preview 0.2.9</a></p>
+<section class="demo" aria-label="Interactive two-display demo">
+<div class="desk" aria-hidden="true">
+<div class="mac"><div class="wall"><i></i></div></div>
+<div class="mac"><div class="wall"><i></i></div></div>
+<div class="window"><div class="bar"><span></span>Projects</div><div class="files"><b>Design</b><b>Photos</b><b>Notes</b></div></div>
+</div>
+<div class="controls"><button id="left" aria-label="Move demo window left">←</button><span>Try it with the arrows</span><button id="right" aria-label="Move demo window right">→</button></div>
+<span role="status" class="sr">Window on left display</span>
+</section>
+<section class="details" id="keys">
+<div><h2>Lost a window?</h2><p>If a connected display is facing away, click the app in the Dock. Press <strong>⌥ ⌘ Return</strong> to bring its active window back to your main display.</p>
+<p>Swöösh follows the layout in System Settings, including displays stacked above one another.</p></div>
+<div><h2>Default shortcuts</h2>
+<dl><dt>Move in any direction</dt><dd>⌥ ⌘ ← ↑ ↓ →</dd><dt>Bring to main display</dt><dd>⌥ ⌘ ↩</dd><dt>Bring all to main display</dt><dd>⇧ ⌥ ⌘ ↩</dd></dl>
+<p>Change shortcuts or enable launch at login in the four-arrow menu.</p></div>
+</section>
+<section class="setup"><h2>Getting started</h2><p>This preview is unsigned and hasn’t been notarized. macOS may block the installer. You can also <a href="https://github.com/blacktar/Swoosh#readme">build from source</a>.</p><p>Open the package and follow Installer. Swöösh opens automatically. Allow it in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> so it can move windows in other apps.</p><p>Settings stay on your Mac. No account, analytics or network connection required.</p></section>
+</main>
+<footer><span>© 2026 Vidar “blacktar” Andersen</span><a href="https://github.com/blacktar/Swoosh/blob/main/LICENSE">GPLv3 ↗</a></footer>
+<script src="demo.js"></script>
+</html>
