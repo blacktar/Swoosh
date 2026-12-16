@@ -1,9 +1,10 @@
 {
-  "version": "0.1.6",
+  "version": "0.1.7",
+  "extracted_modes_verified": true,
   "file_mode": "0644",
   "date": "2026-12-16",
-  "revision": 3,
-  "base": null,
+  "revision": 4,
+  "base": "0.1.6",
   "status": "verified",
   "url": "https://vidarandersen.com/dmz/swoosh/",
   "files": {
@@ -11,26 +12,28 @@
     "demo.js": "7fb1d081184c76593891c8771c81539ebb3df7f03d0b86893b4d73a5a45785e9",
     "dusk.svg": "23fe4f430596fef20ba7667557623e5ca3a081268bcd3331b78b330a20997585",
     "icon.png": "8b064b1dcf3fc9304492b739888ab13ac92d9471c974c0337c5778337b5d76ac",
-    "index.html": "efb064b89694439535b317b27016e44663da4317426792c38a85c6d8be3acde4",
+    "index.html": "f817beb3001c7cbe8553ab1a453897a474b93305339848a556411d4903837b6f",
     "style.css": "a380b374fbc899551c33121292f3ce8e37b094b7c7eba3c7f334610799dd4721"
   },
   "changed": [
-    "coast.svg",
-    "demo.js",
-    "dusk.svg",
-    "icon.png",
-    "index.html",
-    "style.css"
+    "index.html"
   ],
   "remove": [],
-  "archive": "Swoosh-web-2026-12-16-r03-full-0.1.6.zip",
-  "sha256": "bde1232c554a4960d01c45596a276d1b5bf6cc35146ad003a51517d3cba30b94",
-  "verified_at": "2026-12-16T09:06:54+00:00",
+  "archive": "Swoosh-web-2026-12-16-r04-diff-0.1.6-to-0.1.7.zip",
+  "sha256": "ffebe268f23486c9f6191d24599e799a4f5b63edc38188ad2850be5501ce0bf7",
+  "previous_check": {
+    "utc": "2026-12-16T09:23:33+00:00",
+    "result": "Upload reported. Public HTML matches 0.1.6. Google and tawk.to snippets absent.",
+    "server_modes": "unverified",
+    "public_readability": "All six files returned 200"
+  },
+  "verified_at": "2026-12-16T09:25:36+00:00",
   "server_modes": "unverified",
-  "public_readability": "HTTP 200 for all six assets",
-  "served_html_sha256": "68d47cd739baef179a1a615d000094240839a3031f217174c44989d0a251b72d",
-  "html_transform": "Host appends _trfq setup and wsimg.com tccl.min.js. Source matches after excluding that addition.",
-  "installer_sha256": "9b4e508c73b74d26548f5c2ef994e788cfbffc76a41d63544e8bbc96c596f7cb",
+  "public_readability": "All six assets returned HTTP 200",
+  "served_html_sha256": "2c0016bab1deacc6f431e90c0c6c8b87970464981e290aabb73ccbd618b37af8",
+  "html_transform": "Host appends _trfq setup and wsimg.com tccl.min.js. Rest matches ZIP.",
   "release": "v0.2.10",
-  "demo": "Downloaded JS tested in a simulated DOM for grid movement, blocked edges and switching back."
+  "installer_sha256": "9b4e508c73b74d26548f5c2ef994e788cfbffc76a41d63544e8bbc96c596f7cb",
+  "integrations": "Google and tawk.to snippets present, both loaders HTTP 200. No reporting or chat delivery test.",
+  "demo": "Downloaded demo logic passed simulated DOM checks"
 }

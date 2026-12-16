@@ -5,7 +5,7 @@
   "date": "2026-12-16",
   "revision": 4,
   "base": "0.1.6",
-  "status": "pending",
+  "status": "verified",
   "url": "https://vidarandersen.com/dmz/swoosh/",
   "files": {
     "coast.svg": "ab0f72ce000bdfc685847f254cd36e4ea37d31653dba90c62fcde00d876c099f",
@@ -21,10 +21,19 @@
   "remove": [],
   "archive": "Swoosh-web-2026-12-16-r04-diff-0.1.6-to-0.1.7.zip",
   "sha256": "ffebe268f23486c9f6191d24599e799a4f5b63edc38188ad2850be5501ce0bf7",
-  "last_check": {
+  "previous_check": {
     "utc": "2026-12-16T09:23:33+00:00",
     "result": "Upload reported. Public HTML matches 0.1.6. Google and tawk.to snippets absent.",
     "server_modes": "unverified",
     "public_readability": "All six files returned 200"
-  }
+  },
+  "verified_at": "2026-12-16T09:25:36+00:00",
+  "server_modes": "unverified",
+  "public_readability": "All six assets returned HTTP 200",
+  "served_html_sha256": "2c0016bab1deacc6f431e90c0c6c8b87970464981e290aabb73ccbd618b37af8",
+  "html_transform": "Host appends _trfq setup and wsimg.com tccl.min.js. Rest matches ZIP.",
+  "release": "v0.2.10",
+  "installer_sha256": "9b4e508c73b74d26548f5c2ef994e788cfbffc76a41d63544e8bbc96c596f7cb",
+  "integrations": "Google and tawk.to snippets present, both loaders HTTP 200. No reporting or chat delivery test.",
+  "demo": "Downloaded demo logic passed simulated DOM checks"
 }
