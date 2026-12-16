@@ -3,23 +3,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swöösh · Move windows between Mac displays</title>
-<link rel="canonical" href="https://vidarandersen.com/dmz/swoosh">
+<link rel="canonical" href="https://vidarandersen.com/dmz/swoosh/">
 <meta name="description" content="Move the active Mac window to the next display with a keyboard shortcut. Free, open source and offline.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://vidarandersen.com/dmz/swoosh/#page",
+      "url": "https://vidarandersen.com/dmz/swoosh/",
+      "name": "Swöösh · Move windows between Mac displays",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "https://vidarandersen.com/dmz/swoosh/#app"
+      },
+      "author": {
+        "@id": "https://vidarandersen.com/dmz/swoosh/#author"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vidarandersen.com/dmz/swoosh/#app",
+      "name": "Swöösh",
+      "alternateName": "Swoosh",
+      "url": "https://vidarandersen.com/dmz/swoosh/",
+      "mainEntityOfPage": {
+        "@id": "https://vidarandersen.com/dmz/swoosh/#page"
+      },
+      "description": "Free, open-source Mac menu bar app that moves the active window between displays with configurable keyboard shortcuts. Bring one window or all eligible windows back to the main display. Works offline.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 27 or later",
+      "processorRequirements": "Apple silicon",
+      "permissions": "macOS Accessibility access",
+      "softwareVersion": "0.2.10",
+      "author": {
+        "@id": "https://vidarandersen.com/dmz/swoosh/#author"
+      },
+      "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+      "downloadUrl": "https://github.com/blacktar/Swoosh/releases/download/v0.2.10/Swoosh-0.2.10.pkg",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR",
+        "url": "https://vidarandersen.com/dmz/swoosh/"
+      },
+      "featureList": [
+        "Move windows according to the display arrangement in macOS",
+        "Bring the active window or all eligible windows to the main display",
+        "Customize keyboard shortcuts",
+        "Show directional feedback on every display"
+      ],
+      "sameAs": "https://github.com/blacktar/Swoosh"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vidarandersen.com/dmz/swoosh/#author",
+      "name": "Vidar Andersen",
+      "alternateName": "blacktar",
+      "url": "https://vidarandersen.com/",
+      "sameAs": "https://github.com/blacktar"
+    }
+  ]
+}
+</script>
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <header><a class="brand" href="./"><img src="icon.png" alt="" width="42" height="42">Swöösh</a><nav><a href="#keys">Shortcuts</a><a href="https://github.com/blacktar/Swoosh">GitHub ↗</a></nav></header>
 <main>
 <h1>Move windows between<br>displays <em>in a keystroke.</em></h1>
 <p class="intro">Swöösh lives in your Mac’s menu bar. Press Option + Command and an arrow key to send the active window to the next display.</p>
-<a class="download" href="./Swoosh-0.2.10.pkg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Mac</a>
-<p class="meta">Apple silicon · macOS 27+ · Version 0.2.10</p>
+<a class="download" href="https://github.com/blacktar/Swoosh/releases/download/v0.2.10/Swoosh-0.2.10.pkg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Mac from GitHub</a>
+<p class="meta">Free · Version 0.2.10 · Apple silicon · macOS 27+</p>
 <section class="demo" aria-label="Interactive display demo">
 <div class="desk" aria-hidden="true">
 <div class="mac"><div class="wall"><i></i></div></div>
 <div class="mac"><div class="wall"><i></i></div></div>
 <div class="window"><div class="bar"><span></span>Projects</div><div class="files"><b>Design</b><b>Photos</b><b>Notes</b></div></div>
 </div>
-<div class="controls"><button id="left" aria-label="Move demo window left">←</button><button id="up" aria-label="Move demo window up" hidden>↑</button><button id="down" aria-label="Move demo window down" hidden>↓</button><button id="right" aria-label="Move demo window right">→</button><button id="layout" aria-pressed="false">Try 3 × 3</button></div><p class="hint">Click the arrows or use your keyboard’s arrow keys.</p>
+<div class="controls"><button id="left" aria-label="Move demo window left">←</button><button id="up" aria-label="Move demo window up" hidden>↑</button><button id="down" aria-label="Move demo window down" hidden>↓</button><button id="right" aria-label="Move demo window right">→</button><button id="layout" aria-pressed="false">Try 3 × 3</button></div><p class="hint">Click the arrows or use your keyboard. A crossed-out arrow marks the edge of the layout.</p>
 <span role="status" class="sr">Window on left display</span>
 </section>
 <section class="details" id="keys">
@@ -29,7 +92,7 @@
 <dl><dt>Move in any direction</dt><dd>⌥ ⌘ ← ↑ ↓ →</dd><dt>Bring to main display</dt><dd>⌥ ⌘ ↩</dd><dt>Bring all to main display</dt><dd>⇧ ⌥ ⌘ ↩</dd></dl>
 <p>Change shortcuts or enable launch at login in the four-arrow menu.</p></div>
 </section>
-<section class="setup"><h2>Getting started</h2><p>The installer is signed by Vidar Andersen and notarized by Apple. You can also <a href="https://github.com/blacktar/Swoosh#readme">build from source</a>.</p><p>Open the package and follow Installer. Swöösh opens automatically. Allow it in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> so it can move windows in other apps.</p><p>Settings stay on your Mac. No account, analytics or network connection required.</p></section>
+<section class="setup"><h2>Getting started</h2><p>Swöösh 0.2.10 is signed by Vidar Andersen and notarized by Apple. It’s free and open source under GPLv3. You can also <a href="https://github.com/blacktar/Swoosh#readme">build from source</a>.</p><p>Updating? Quit Swöösh from the four-arrow menu first. Updates from version 0.2.10 onward should keep your existing Accessibility permission.</p><p>Open the package and follow Installer. Swöösh opens automatically. If prompted, allow it in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> so it can move windows in other apps.</p><p>Settings stay on your Mac. No account, analytics or network connection required.</p></section>
 </main>
 <footer><span>© 2026 Vidar “blacktar” Andersen</span><a href="https://github.com/blacktar/Swoosh/blob/main/LICENSE">GPLv3 ↗</a></footer>
 <script src="demo.js"></script>

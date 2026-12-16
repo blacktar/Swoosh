@@ -6,9 +6,16 @@ state=root/'web-releases'
 version=sys.argv[1]
 assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version)
 base=json.loads((state/'live.json').read_text()) if (state/'live.json').exists() else {}
-data={f.name:f.read_bytes() for f in sorted((root/'docs').iterdir()) if f.is_file() and not f.name.startswith('.')}
-installer=re.search(r'href="\./(Swoosh-[0-9.]+\.pkg)"',data['index.html'].decode()).group(1)
-data[installer]=(root/'outputs'/installer).read_bytes()
+# Only page assets belong on the website. Distribution lives on GitHub.
+allowed={'.html','.css','.js','.svg','.png','.webp','.ico','.woff2'}
+data={f.name:f.read_bytes() for f in sorted((root/'docs').iterdir())
+      if f.is_file() and f.suffix.lower() in allowed and not f.name.startswith('.')}
+html=data['index.html'].decode()
+app=next(item for item in json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'] if item['@type']=='SoftwareApplication')
+v=app['softwareVersion']
+url=f'https://github.com/blacktar/Swoosh/releases/download/v{v}/Swoosh-{v}.pkg'
+if app['downloadUrl'] != url or f'class="download" href="{url}"' not in html:
+    raise ValueError('Button and metadata must reference the same GitHub release')
 sha=lambda b:hashlib.sha256(b).hexdigest()
 files={k:sha(v) for k,v in data.items()}
 changed=[k for k in files if base.get('files',{}).get(k)!=files[k]]

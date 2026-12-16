@@ -60,3 +60,4 @@ footer{font-size:14px;color:#515159}
 .grid i{width:7cqw;height:7cqw}
 .grid .mac.active{outline:.36cqw solid #5744dc;outline-offset:.25cqw}
 @media(max-width:500px){.controls{gap:6px}button{width:40px;height:42px}#layout{margin-left:2px;font-size:13px;padding:0 9px}.hint{font-size:12px}}
+@media(max-width:410px){.download{font-size:15px;padding:13px 15px}.meta{font-size:11px}}
