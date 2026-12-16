@@ -12,8 +12,7 @@ data={f.name:f.read_bytes() for f in sorted((root/'docs').iterdir())
       if f.is_file() and f.suffix.lower() in allowed and not f.name.startswith('.')}
 html=data['index.html'].decode()
 app=next(item for item in json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph'] if item['@type']=='SoftwareApplication')
-v=app['softwareVersion']
-url=f'https://github.com/blacktar/Swoosh/releases/download/v{v}/Swoosh-{v}.pkg'
+url='https://github.com/blacktar/Swoosh/releases/latest/'
 if app['downloadUrl'] != url or f'class="download" href="{url}"' not in html:
     raise ValueError('Button and metadata must reference the same GitHub release')
 sha=lambda b:hashlib.sha256(b).hexdigest()
