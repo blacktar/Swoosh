@@ -20,5 +20,11 @@
   ],
   "remove": [],
   "archive": "Swoosh-web-2026-12-16-r04-diff-0.1.6-to-0.1.7.zip",
-  "sha256": "ffebe268f23486c9f6191d24599e799a4f5b63edc38188ad2850be5501ce0bf7"
+  "sha256": "ffebe268f23486c9f6191d24599e799a4f5b63edc38188ad2850be5501ce0bf7",
+  "last_check": {
+    "utc": "2026-12-16T09:23:33+00:00",
+    "result": "Upload reported. Public HTML matches 0.1.6. Google and tawk.to snippets absent.",
+    "server_modes": "unverified",
+    "public_readability": "All six files returned 200"
+  }
 }
