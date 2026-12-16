@@ -1,0 +1,3 @@
+The site is manually deployed to https://vidarandersen.com/dmz/swoosh/. No live baseline has been verified yet. Keep the 0.1.0 draft offline until the distribution package is ready. Upload the signed Swoosh-0.2.10.pkg alongside index.html. The website archive contains only the page and its assets.
+
+Run python3 Tools/web-release.py VERSION with a new three-part version. Extract the archive at the site root. Check the removal list separately. After the owner reports deployment, verify the live URL, all asset hashes, the download signature and hash, and interactive controls. Record the UTC verification time and package hash in the version manifest, set its status to verified, and copy it to live.json. Generate later deltas against that verified baseline only.

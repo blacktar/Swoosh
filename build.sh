@@ -15,7 +15,11 @@ stage=$(mktemp -d)
 ditto --noextattr --norsrc "$app" "$stage/Swöösh.app"
 app="$stage/Swöösh.app"
 xattr -cr "$app"
-codesign --force --options runtime --sign "${SIGN_IDENTITY:--}" "$app"
+if [[ "${SIGN_IDENTITY:-}" == "Developer ID Application:"* ]]; then
+    codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$app"
+else
+    codesign --force --options runtime --sign "${SIGN_IDENTITY:--}" "$app"
+fi
 codesign -vv --strict "$app"
 ditto -ck --norsrc --keepParent "$app" outputs/Swöösh.zip
 ditto -xk outputs/Swöösh.zip "$stage/check"

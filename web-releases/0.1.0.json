@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "base": null,
+  "status": "pending",
+  "url": "https://vidarandersen.com/dmz/swoosh/",
+  "files": {
+    "coast.svg": "ab0f72ce000bdfc685847f254cd36e4ea37d31653dba90c62fcde00d876c099f",
+    "demo.js": "7fb1d081184c76593891c8771c81539ebb3df7f03d0b86893b4d73a5a45785e9",
+    "dusk.svg": "23fe4f430596fef20ba7667557623e5ca3a081268bcd3331b78b330a20997585",
+    "icon.png": "8b064b1dcf3fc9304492b739888ab13ac92d9471c974c0337c5778337b5d76ac",
+    "index.html": "d2b7d1926ab0a56cca9aecfad852887666b1b41d414d740d07e294e85348e33a",
+    "style.css": "a380b374fbc899551c33121292f3ce8e37b094b7c7eba3c7f334610799dd4721"
+  },
+  "changed": [
+    "coast.svg",
+    "demo.js",
+    "dusk.svg",
+    "icon.png",
+    "index.html",
+    "style.css"
+  ],
+  "remove": [],
+  "archive": "Swoosh-web-0.1.0-full.zip",
+  "sha256": "f2c5f1c2eaeba168ad2908fb65cc371d4001bf65d5b523e2c6baf6195a76e2ad"
+}

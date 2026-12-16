@@ -21,4 +21,4 @@ for (kind,name) in [("icp4","16x16"),("ic11","16x16@2x"),("icp5","32x32"),("ic12
     let png = try Data(contentsOf:URL(fileURLWithPath:"work/Swoosh.iconset/icon_"+name+".png"))
     body += Data(kind.utf8)+countBytes(png.count+8)+png
 }
-try (Data("icns".utf8)+countBytes(body.count+8)+body).write(to:URL(fileURLWithPath:"outputs/Swoosh.app/Contents/Resources/Swoosh.icns"))
+try (Data("icns".utf8)+countBytes(body.count+8)+body).write(to:URL(fileURLWithPath:"outputs/Swöösh.app/Contents/Resources/Swoosh.icns"))
