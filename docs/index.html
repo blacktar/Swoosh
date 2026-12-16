@@ -103,10 +103,24 @@
 <dl><dt>Move in any direction</dt><dd>⌥ ⌘ ← ↑ ↓ →</dd><dt>Bring to main display</dt><dd>⌥ ⌘ ↩</dd><dt>Bring all to main display</dt><dd>⇧ ⌥ ⌘ ↩</dd></dl>
 <p>Change shortcuts or enable launch at login in the four-arrow menu.</p></div>
 </section>
-<section class="setup"><h2>Getting started</h2><p>Swöösh 0.2.10 is signed by Vidar Andersen and notarized by Apple. It’s free and open source under GPLv3. You can also <a href="https://github.com/blacktar/Swoosh#readme">build from source</a>.</p><p>Updating? Quit Swöösh from the four-arrow menu first. Updates from version 0.2.10 onward should keep your existing Accessibility permission.</p><p>Open the package and follow Installer. Swöösh opens automatically. If prompted, allow it in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> so it can move windows in other apps.</p><p>The Swöösh app keeps settings on your Mac, works offline and uses no analytics. This website loads Google Analytics and uses tawk.to for live chat.</p></section>
+<section class="setup"><h2>Getting started</h2><p>Swöösh 0.2.10 is signed by Vidar Andersen and notarized by Apple. It’s free and open source under GPLv3. You can also <a href="https://github.com/blacktar/Swoosh#readme">build from source</a>.</p><p>Updating? Quit Swöösh from the four-arrow menu first. Updates from version 0.2.10 onward should keep your existing Accessibility permission.</p><p>Open the package and follow Installer. Swöösh opens automatically. If prompted, allow it in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> so it can move windows in other apps.</p><p>The Swöösh app keeps settings on your Mac, works offline and uses no analytics.</p></section>
+<section class="setup" aria-labelledby="privacy">
+<h2 id="privacy">Website privacy and terms</h2>
+<p>We use Google Analytics to measure page views and clicks on “Download for Mac”. The button opens GitHub, so a click doesn’t tell us whether you downloaded or installed Swöösh.</p>
+<p><a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://marketingplatform.google.com/about/analytics/terms/de/" hreflang="de">Google Analytics Terms of Service (Germany)</a></p>
+<p>We use tawk.to for live chat. Both services load when you visit this page.</p>
+<p><a href="https://www.tawk.to/privacy-policy/">tawk.to Privacy Policy</a> · <a href="https://www.tawk.to/terms-of-service/">tawk.to Terms of Service</a></p>
+</section>
 </main>
 <footer><span>© 2026 Vidar “blacktar” Andersen</span><a href="https://github.com/blacktar/Swoosh/blob/main/LICENSE">GPLv3 ↗</a></footer>
 <script src="demo.js"></script>
+<script>
+document.querySelector('a.download').addEventListener('click', function () {
+  if (typeof window.ga === 'function') {
+    window.ga('send', 'event', 'Swöösh', 'download_click', 'Download for Mac', {transport: 'beacon'});
+  }
+});
+</script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
