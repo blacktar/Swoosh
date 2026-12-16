@@ -10,10 +10,12 @@ cd "$stage"
 export SIGN_IDENTITY='Developer ID Application: Vidar Andersen (CMRVMTA2G5)'
 export INSTALLER_IDENTITY='Developer ID Installer: Vidar Andersen (CMRVMTA2G5)'
 ./build.sh
+bash Tools/check-update-identity.sh outputs/Swöösh.app
 ./package.sh
 pkgutil --expand-full outputs/Swöösh.pkg expanded
 app="expanded/SwooshCore.pkg/Payload/Swöösh.app"
 codesign --verify --strict --verbose=2 "$app"
+bash Tools/check-update-identity.sh "$app"
 codesign -dv --verbose=4 "$app" 2>&1 | tee signing.txt
 grep -Fq "Authority=$SIGN_IDENTITY" signing.txt
 grep -q '^Timestamp=' signing.txt
