@@ -1,5 +1,8 @@
 {
   "version": "0.1.6",
+  "file_mode": "0644",
+  "date": "2026-12-16",
+  "revision": 3,
   "base": null,
   "status": "pending",
   "url": "https://vidarandersen.com/dmz/swoosh/",
@@ -20,6 +23,6 @@
     "style.css"
   ],
   "remove": [],
-  "archive": "Swoosh-web-0.1.6-full.zip",
-  "sha256": "d3725d4e34b7e4d381a8cbf12fc5c98357e671da94962306cb1e3b2b09b9ca8c"
+  "archive": "Swoosh-web-2026-12-16-r03-full-0.1.6.zip",
+  "sha256": "bde1232c554a4960d01c45596a276d1b5bf6cc35146ad003a51517d3cba30b94"
 }
