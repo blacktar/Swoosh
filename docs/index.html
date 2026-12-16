@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swöösh · Move windows between Mac displays</title>
+<link rel="canonical" href="https://vidarandersen.com/dmz/swoosh">
 <meta name="description" content="Move the active Mac window to the next display with a keyboard shortcut. Free, open source and offline.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
@@ -12,13 +13,13 @@
 <p class="intro">Swöösh lives in your Mac’s menu bar. Press Option + Command and an arrow key to send the active window to the next display.</p>
 <a class="download" href="https://github.com/blacktar/Swoosh/releases/download/v0.2.9/Swoosh-0.2.9.pkg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Mac</a>
 <p class="meta">Apple silicon · macOS 27+ · <a href="https://github.com/blacktar/Swoosh/releases/tag/v0.2.9">Unsigned preview 0.2.9</a></p>
-<section class="demo" aria-label="Interactive two-display demo">
+<section class="demo" aria-label="Interactive display demo">
 <div class="desk" aria-hidden="true">
 <div class="mac"><div class="wall"><i></i></div></div>
 <div class="mac"><div class="wall"><i></i></div></div>
 <div class="window"><div class="bar"><span></span>Projects</div><div class="files"><b>Design</b><b>Photos</b><b>Notes</b></div></div>
 </div>
-<div class="controls"><button id="left" aria-label="Move demo window left">←</button><span>Try it with the arrows</span><button id="right" aria-label="Move demo window right">→</button></div>
+<div class="controls"><button id="left" aria-label="Move demo window left">←</button><button id="up" aria-label="Move demo window up" hidden>↑</button><button id="down" aria-label="Move demo window down" hidden>↓</button><button id="right" aria-label="Move demo window right">→</button><button id="layout" aria-pressed="false">Try 3 × 3</button></div><p class="hint">Click the arrows or use your keyboard’s arrow keys.</p>
 <span role="status" class="sr">Window on left display</span>
 </section>
 <section class="details" id="keys">
